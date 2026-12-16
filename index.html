@@ -747,5 +747,37 @@ function setupForm(o){
 }
 </script>
 
+<style>
+.fb{color:#1877F2!important;font-weight:inherit}
+footer .fb{color:#6FB1FF!important}
+.btn .fb,button .fb{background:#fff;padding:0 .4em;border-radius:6px;line-height:1.35}
+.fb-logo{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.35em;flex:none}
+</style>
+<script>
+(function(){
+  var LOGO='<svg class="fb-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M16.6 15.5l.5-3.5h-3.3V9.8c0-1 .5-1.9 2-1.9h1.5V4.9s-1.4-.2-2.7-.2c-2.7 0-4.5 1.7-4.5 4.7V12H7v3.5h3.1V24h3.7v-8.5z"/></svg>';
+  var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,OPTION:1,SELECT:1,TITLE:1,NOSCRIPT:1,SVG:1};
+  function wrap(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      if(n.nodeValue.indexOf('Facebook')<0) return NodeFilter.FILTER_REJECT;
+      for(var p=n.parentNode;p;p=p.parentNode){ if(p.nodeType===1&&(SKIP[p.nodeName.toUpperCase()]||p.classList.contains('fb'))) return NodeFilter.FILTER_REJECT; }
+      return NodeFilter.FILTER_ACCEPT;}});
+    var list=[],n; while((n=w.nextNode())) list.push(n);
+    list.forEach(function(t){
+      var parts=t.nodeValue.split('Facebook'), f=document.createDocumentFragment();
+      parts.forEach(function(s,i){ if(i){var sp=document.createElement('span');sp.className='fb';sp.textContent='Facebook';f.appendChild(sp);} if(s) f.appendChild(document.createTextNode(s)); });
+      t.parentNode.replaceChild(f,t);
+    });
+  }
+  function addLogos(){
+    ['.logo-tag','.hero .eyebrow'].forEach(function(sel){
+      var el=document.querySelector(sel); if(el&&!el.querySelector('.fb-logo')) el.insertAdjacentHTML('afterbegin',LOGO);
+    });
+  }
+  function run(){ wrap(document.body); addLogos(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
+  new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType===1&&!n.classList.contains('fb')) wrap(n); else if(n.nodeType===3&&n.parentNode&&!n.parentNode.classList.contains('fb')) wrap(n.parentNode); }); m.type==='characterData'&&m.target.parentNode&&!m.target.parentNode.classList.contains('fb')&&wrap(m.target.parentNode); }); }).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
 </body>
 </html>
