@@ -13,26 +13,26 @@
 /* Layout: clean white studio look from BTY's product shoots. Photo hero → products → steps → pathways → perks with photo → form → FAQ → "Better than yesterday" band.
    Color: BTY coral red (Instaglow / Sun Stick labels) + Overnight Mask pink on white. */
 :root{
-  --bg:#FBF9F9; --surface:#FFFFFF; --ink:#2B2427; --muted:#6E6267; --line:#EDE4E6;
-  --hero:#2B2427; --hero-ink:#FFFFFF; --accent:#C8333D; --soft:#FCE9EC; --cta:#E0474F; --cta-ink:#FFFFFF;
-  --blush:#F7EEF0; --rose:#EC8FA3; --chip:#E0474F; --chip-ink:#FFFFFF;
-  --foot:#2B2427; --foot-ink:#EADFE2;
+  --bg:#FFF9F9; --surface:#FFFFFF; --ink:#2E2024; --muted:#7A666C; --line:#F3E2E5;
+  --hero:#3A1520; --hero-ink:#FFFFFF; --accent:#C73350; --soft:#FDEAEE; --cta:#E4506A; --cta-ink:#FFFFFF;
+  --blush:#FFF1F3; --rose:#F29BB0; --chip:#E4506A; --chip-ink:#FFFFFF;
+  --foot:#3A1520; --foot-ink:#F3E2E5;
   --ok:#1E7F4F; --err:#B42318;
   --display:"Urbanist", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --body:"Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
   --r:16px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#151113; --surface:#1F191C; --ink:#F5EFF1; --muted:#B7A9AE; --line:#382D31;
-  --hero:#0F0C0D; --hero-ink:#FFFFFF; --accent:#F27A80; --soft:#3A2329; --cta:#E8565D; --cta-ink:#FFFFFF;
-  --blush:#1C1518; --rose:#EC8FA3; --chip:#E8565D; --chip-ink:#FFFFFF;
-  --foot:#0F0C0D; --foot-ink:#D9CDD1;
+  --bg:#171114; --surface:#211819; --ink:#FBF0F2; --muted:#BDA8AD; --line:#3A2B30;
+  --hero:#0F0809; --hero-ink:#FFFFFF; --accent:#F58AA0; --soft:#3A2128; --cta:#E4506A; --cta-ink:#FFFFFF;
+  --blush:#1B1316; --rose:#F29BB0; --chip:#E4506A; --chip-ink:#FFFFFF;
+  --foot:#0F0809; --foot-ink:#E6D3D8;
   --ok:#4CC38A; --err:#F97066; color-scheme:dark }}
 :root[data-theme="dark"]{
-  --bg:#151113; --surface:#1F191C; --ink:#F5EFF1; --muted:#B7A9AE; --line:#382D31;
-  --hero:#0F0C0D; --hero-ink:#FFFFFF; --accent:#F27A80; --soft:#3A2329; --cta:#E8565D; --cta-ink:#FFFFFF;
-  --blush:#1C1518; --rose:#EC8FA3; --chip:#E8565D; --chip-ink:#FFFFFF;
-  --foot:#0F0C0D; --foot-ink:#D9CDD1;
+  --bg:#171114; --surface:#211819; --ink:#FBF0F2; --muted:#BDA8AD; --line:#3A2B30;
+  --hero:#0F0809; --hero-ink:#FFFFFF; --accent:#F58AA0; --soft:#3A2128; --cta:#E4506A; --cta-ink:#FFFFFF;
+  --blush:#1B1316; --rose:#F29BB0; --chip:#E4506A; --chip-ink:#FFFFFF;
+  --foot:#0F0809; --foot-ink:#E6D3D8;
   --ok:#4CC38A; --err:#F97066; color-scheme:dark }
 
 *{box-sizing:border-box}
@@ -80,7 +80,7 @@ footer a{color:var(--foot-ink)}
 .hero .facts{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:30px;font-size:.93rem;color:var(--muted);list-style:none;padding:0}
 .hero .facts li::before{content:"✓";color:var(--cta);font-weight:800;margin-right:8px}
 .hero-photo{position:relative;min-width:0}
-.hero-photo img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:28px 28px 28px 120px;box-shadow:0 30px 60px -30px rgba(120,40,50,.35)}
+.hero-photo img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:28px 28px 28px 120px;box-shadow:0 30px 60px -30px rgba(150,40,60,.35)}
 .tagcard{position:absolute;display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--surface);color:var(--ink);font-size:.8rem;line-height:1.3;box-shadow:0 14px 30px -10px rgba(0,0,0,.25)}
 .tagcard b{display:block;font-size:.86rem}
 .tagcard.t1{left:-22px;bottom:16%;animation:float 4.5s ease-in-out infinite}
